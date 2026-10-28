@@ -33,10 +33,45 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
     #   marked deprecated=True
     # * patch releases older than a stable release should be marked deprecated=True
     version("develop", branch="develop")
+    version("20260704", sha256="be9deffba169d140c337fd29570d3f5469332ece7e77280cce998f6caaad5534")
+    version("20260330", sha256="395f00e166836ac0164793d65ba0d957d79dd0848a79c36fa903855e8b49b7e0")
+    version("20260211", sha256="b9ba0e368ee5af93f038b913e09a02b777a365ac6aea141842ded9b98b1efa8e")
+    version("20251210", sha256="175afc62a7314970d56e93b54745f4e6132e8f688155fff3dd70b298ec077c0e")
+    version("20250910", sha256="475d5cda1b289ca3b3dcc97c1ee199f67fa6ad736951213e9b6ec08069d70f0c")
+    version(
+        "20250722.6",
+        sha256="40780d0269c656ffa983a8e3e6ed047fedfe1d0b7344b77ace25bf8c7c535f01",
+        preferred=True,
+    )
+    version(
+        "20250722.5",
+        sha256="9d1eb62c47b8bb1c2003dfe5b5e82b3ebef4223b51593f9aec2410c5ec983977",
+        deprecated=True,
+    )
+    version(
+        "20250722.4",
+        sha256="411088d9c03339e025f6a975e0a5741bb9e3f351cc39eda220ab22ac318fe2fb",
+        deprecated=True,
+    )
+    version(
+        "20250722.3",
+        sha256="07f487cc33fc8f2ec4a449b7bce570e52b5a46608075e0276d26e0e232511bef",
+        deprecated=True,
+    )
+    version(
+        "20250722.2",
+        sha256="fede484269cdb22f1cb738b4cd118a9bf9cb4bd3c85667f1e6a73a9fa5c2de6b",
+        deprecated=True,
+    )
+    version(
+        "20250722.1",
+        sha256="4ba3648fae360ea1d3106e08bce13e21f856318196f4965f2a09fd812d572928",
+        deprecated=True,
+    )
     version(
         "20250722",
         sha256="38d7ab508433f33a53e11f0502aa0253945ce45d5595baf69665961c0a76da26",
-        preferred=True,
+        deprecated=True,
     )
     version(
         "20250612",
@@ -54,28 +89,32 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
         deprecated=True,
     )
     version(
-        "20240829.4",
-        sha256="e7d6d60b94ada5acc2e1e9966ae12547fd550d6967d4511b8655c77e24878728",
+        "20240829.4", sha256="e7d6d60b94ada5acc2e1e9966ae12547fd550d6967d4511b8655c77e24878728"
     )
     version(
         "20230802.4",
         sha256="6eed007cc24cda80b5dd43372b2ad4268b3982bb612669742c8c336b79137b5b",
+        deprecated=True,
     )
     version(
         "20220623.4",
         sha256="42541b4dbd0d339d16ddb377e76d192bc3d1d5712fdf9e2cdc838fc980d0a0cf",
+        deprecated=True,
     )
     version(
         "20210929.3",
         sha256="e4c274f0dc5fdedc43f2b365156653d1105197a116ff2bafe893523cdb22532e",
+        deprecated=True,
     )
     version(
         "20201029",
         sha256="759705e16c1fedd6aa6e07d028cc0c78d73c76b76736668420946a74050c3726",
+        deprecated=True,
     )
     version(
         "20200303",
         sha256="a1a2e3e763ef5baecea258732518d75775639db26e60af1634ab385ed89224d1",
+        deprecated=True,
     )
 
     depends_on("c", type="build")
@@ -86,6 +125,12 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
         depends_on("fortran", type="build", when=f"+{fc_pkg}")
 
     stable_versions = {
+        "20250722.6",
+        "20250722.5",
+        "20250722.4",
+        "20250722.3",
+        "20250722.2",
+        "20250722.1",
         "20250722",
         "20240829.4",
         "20230802.4",
@@ -118,8 +163,8 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
         "adios": {"when": "@20210702:"},
         "amoeba": {"when": "@20220803:"},
         "asphere": {},
-        "atc": {"when": "@20210702:"},
-        "awpmd": {"when": "@20210702:"},
+        "atc": {"when": "@20210702:20250722"},
+        "awpmd": {"when": "@20210702:20250722"},
         "bocs": {"when": "@20210702:"},
         "body": {},
         "bpm": {"when": "@20220504:"},
@@ -150,11 +195,13 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
         "extra-pair": {"when": "@20210728:"},
         "fep": {"when": "@20210702:"},
         "granular": {},
+        "gransurf": {"when": "@20260704:"},
+        "graphics": {"when": "@20260211:"},
         "h5md": {"when": "@20210702:"},
         "intel": {"when": "@20210702:"},
         "interlayer": {"when": "@20210728:"},
         "kim": {},
-        "kokkos": {},
+        "kokkos": {"when": "@20201029:"},
         "kspace": {"default": True},
         "latboltz": {"when": "@20210702:"},
         "latte": {"when": "@20170922:20230328"},
@@ -188,7 +235,7 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
         "phonon": {"when": "@20210702:"},
         "plugin": {"when": "@20210408:"},
         "plumed": {"when": "@20210702:"},
-        "poems": {},
+        "poems": {"when": "@:20250722"},
         "ptm": {"when": "@20210702:"},
         "python": {},
         "qeq": {},
@@ -261,23 +308,15 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
         variant(
             pkg_name,
             default=pkg_options.get("default", False),
-            description="Activate the {} package".format(
-                pkg_name.replace("-package", "")
-            ),
+            description="Activate the {} package".format(pkg_name.replace("-package", "")),
             when=pkg_options.get("when", None),
         )
-    variant(
-        "lib",
-        default=True,
-        description="Build the liblammps in addition to the executable",
-    )
+    variant("lib", default=True, description="Build the liblammps in addition to the executable")
     variant("mpi", default=True, description="Build with mpi")
     variant("jpeg", default=False, description="Build with jpeg support")
     variant("png", default=False, description="Build with png support")
     variant("ffmpeg", default=False, description="Build with ffmpeg support")
-    variant(
-        "curl", default=False, description="Build with curl support", when="@20240829:"
-    )
+    variant("curl", default=False, description="Build with curl support", when="@20240829:")
     variant("openmp", default=True, description="Build with OpenMP")
     variant("opencl", default=False, description="Build with OpenCL")
     variant(
@@ -332,21 +371,20 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
         values=("kiss", "fftw3", "mkl", "mkl_gpu", "nvpl", "hipfft", "cufft"),
         multi=False,
     )
-    variant(
-        "gpu_precision",
-        default="mixed",
-        when="~kokkos",
-        description="Select GPU precision (used by GPU package)",
-        values=("double", "mixed", "single"),
-        multi=False,
-    )
-    variant(
-        "tools",
-        default=False,
-        description="Build LAMMPS tools (msi2lmp, binary2txt, chain)",
-    )
+    for cond in ("cuda", "rocm", "opencl"):
+        variant("gpu", default=True, when=f"+{cond}", description="Activate the GPU package")
+        variant(
+            "gpu_precision",
+            default="mixed",
+            when=f"+gpu+{cond}",
+            description="Select GPU precision (used by GPU package)",
+            values=("double", "mixed", "single"),
+            multi=False,
+        )
+    variant("tools", default=False, description="Build LAMMPS tools (msi2lmp, binary2txt, chain)")
 
     depends_on("cmake@3.16:", when="@20231121:", type="build")
+    depends_on("cmake@3.20:", when="@20250910:", type="build")
     depends_on("mpi", when="+mpi")
     depends_on("mpi", when="+mpiio")
     depends_on("fftw-api@3", when="+kspace fft=fftw3")
@@ -387,8 +425,7 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
     depends_on("curl", when="+curl")
     depends_on("libpng", when="+png")
     depends_on("ffmpeg", when="+ffmpeg")
-    depends_on("kokkos+deprecated_code+shared@3.0.00", when="@20200303+kokkos")
-    depends_on("kokkos+shared@3.1:", when="@20200505:+kokkos")
+    depends_on("kokkos+shared", when="+kokkos")
     depends_on("kokkos@3.7.01:", when="@20230208: +kokkos")
     depends_on("kokkos@4.3.00:", when="@20240417: +kokkos")
     depends_on("kokkos@4.3.01:", when="@20240627: +kokkos")
@@ -396,12 +433,15 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
     depends_on("kokkos@4.5.01:", when="@20250204: +kokkos")
     depends_on("kokkos@4.6.00:", when="@20250402: +kokkos")
     depends_on("kokkos@4.6.02:", when="@20250722: +kokkos")
+    depends_on("kokkos@4.7.01:", when="@20251210: +kokkos")
+    depends_on("kokkos@5.0.2:", when="@20260211: +kokkos")
+    depends_on("kokkos@5.1.0:", when="@20260704: +kokkos")
     depends_on("adios2", when="+user-adios")
     depends_on("adios2", when="+adios")
     depends_on("plumed", when="+user-plumed")
     depends_on("plumed", when="+plumed")
-    depends_on("eigen@3:", when="+user-smd")
-    depends_on("eigen@3:", when="+machdyn")
+    depends_on("eigen@3", when="+user-smd")
+    depends_on("eigen@3", when="+machdyn")
     depends_on("pace", when="+ml-pace")
     depends_on("py-cython", when="+mliap+python", type="build")
     depends_on("py-cython", when="+ml-iap+python", type="build")
@@ -417,12 +457,11 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
             depends_on("n2p2@2.1.4:")
             depends_on("n2p2+shared", when="+lib")
     depends_on("scafacos", when="+scafacos")
-    depends_on(
-        "scafacos cflags=-fPIC cxxflags=-fPIC fflags=-fPIC", when="+scafacos+lib"
-    )
+    depends_on("scafacos cflags=-fPIC cxxflags=-fPIC fflags=-fPIC", when="+scafacos+lib")
     depends_on("vtk", when="+user-vtk")
     depends_on("vtk", when="+vtk")
     depends_on("hipcub", when="~kokkos +rocm")
+    depends_on("hipcub@:6", when="@:20250722 ~kokkos +rocm")
     depends_on("llvm-amdgpu ", when="+rocm", type="build")
     depends_on("rocm-openmp-extras", when="+rocm +openmp", type="build")
     depends_on("llvm-openmp", when="+openmp %apple-clang", type="build")
@@ -435,14 +474,11 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
 
     # propagate CUDA and ROCm architecture when +kokkos
     for arch in CudaPackage.cuda_arch_values:
-        depends_on(
-            "kokkos+cuda cuda_arch=%s" % arch, when="+kokkos+cuda cuda_arch=%s" % arch
-        )
+        depends_on("kokkos+cuda cuda_arch=%s" % arch, when="+kokkos+cuda cuda_arch=%s" % arch)
 
     for arch in ROCmPackage.amdgpu_targets:
         depends_on(
-            "kokkos+rocm amdgpu_target=%s" % arch,
-            when="+kokkos+rocm amdgpu_target=%s" % arch,
+            "kokkos+rocm amdgpu_target=%s" % arch, when="+kokkos+rocm amdgpu_target=%s" % arch
         )
 
     depends_on("googletest", type="test")
@@ -497,18 +533,10 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
         when="@:20220602",
         msg="ROCm builds of the GPU package not maintained prior to version 20220623",
     )
+    conflicts("+intel", when="%aocc@:3.2.9999", msg="+intel with AOCC requires version 4 or newer")
+    conflicts("fft=nvpl", when="@:20240829", msg="fft=nvpl requires newer LAMMPS version")
     conflicts(
-        "+intel",
-        when="%aocc@:3.2.9999",
-        msg="+intel with AOCC requires version 4 or newer",
-    )
-    conflicts(
-        "fft=nvpl", when="@:20240829", msg="fft=nvpl requires newer LAMMPS version"
-    )
-    conflicts(
-        "fft_kokkos=nvpl",
-        when="@:20240829",
-        msg="fft_kokkos=nvpl requires newer LAMMPS version",
+        "fft_kokkos=nvpl", when="@:20240829", msg="fft_kokkos=nvpl requires newer LAMMPS version"
     )
     conflicts(
         "fft_kokkos=mkl_gpu",
@@ -536,11 +564,16 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
         when="@20221103:20250402 +openmp %apple-clang",
     )
 
-    # Older LAMMPS does not compile with Kokkos 4.x
+    # Older LAMMPS does not compile with Kokkos 4.x/5.x
     conflicts(
         "^kokkos@4:",
         when="@:20230802.1",
         msg="LAMMPS is incompatible with Kokkos 4.x until @20230802.1",
+    )
+    conflicts(
+        "^kokkos@5:",
+        when="@:20251210",
+        msg="LAMMPS is incompatible with Kokkos 5.x until @20260211",
     )
 
     patch("lib.patch", when="@20170901")
@@ -550,9 +583,7 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
     # This patch merged to LAMMPS trunk at 20221222 and backported to
     # stable version 20220623.4. We still patch all other affected
     # versions here
-    patch(
-        "intel-aocc.patch", when="@20220324:20220623.3,20220803:20221103 +intel %aocc"
-    )
+    patch("intel-aocc.patch", when="@20220324:20220623.3,20220803:20221103 +intel %aocc")
 
     patch(
         "https://github.com/lammps/lammps/commit/562300996285fdec4ef74542383276898555af06.patch?full_index=1",
@@ -606,15 +637,26 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
             self.define_from_variant("BUILD_TOOLS", "tools"),
             self.define("ENABLE_TESTING", self.run_tests),
             self.define("DOWNLOAD_POTENTIALS", False),
+            self.define_from_variant("PKG_GPU", "gpu"),
         ]
-        if spec.satisfies("~kokkos"):
-            # LAMMPS can be build with the GPU package OR the KOKKOS package
-            # Using both in a single build is discouraged.
-            # +cuda only implies that one of the two is used
-            # by default it will use the GPU package if kokkos wasn't enabled
+
+        if spec.satisfies("+gpu"):
             if spec.satisfies("+cuda"):
-                args.append(self.define("PKG_GPU", True))
                 args.append(self.define("GPU_API", "cuda"))
+                # The GPU package (cmake/Modules/Packages/GPU.cmake) uses
+                # the classic find_package(CUDA) module (FindCUDA,
+                # deprecated), which reads CUDA_HOST_COMPILER -- a
+                # different variable from CMAKE_CUDA_HOST_COMPILER, the one
+                # set by the modern enable_language(CUDA) path used for the
+                # rest of the build. Because nothing in this recipe sets
+                # CUDA_HOST_COMPILER, FindCUDA falls back to its own
+                # detection instead of the compiler Spack actually selected
+                # for the spec, and any attempt to steer the CUDA host
+                # compiler via CMAKE_CUDA_HOST_COMPILER (e.g. to work
+                # around a CUDA/GCC version incompatibility) silently has
+                # no effect. Set it explicitly so the legacy module stays
+                # consistent with the rest of the build.
+                args.append(self.define("CUDA_HOST_COMPILER", self.compiler.cxx))
                 args.append(self.define_from_variant("GPU_PREC", "gpu_precision"))
                 cuda_arch = spec.variants["cuda_arch"].value
                 if cuda_arch != "none":
@@ -623,17 +665,21 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
             elif spec.satisfies("+opencl"):
                 # LAMMPS downloads and bundles its own OpenCL ICD Loader by default
                 args.append(self.define("USE_STATIC_OPENCL_LOADER", False))
-                args.append(self.define("PKG_GPU", True))
                 args.append(self.define("GPU_API", "opencl"))
                 args.append(self.define_from_variant("GPU_PREC", "gpu_precision"))
             elif spec.satisfies("+rocm"):
-                args.append(self.define("PKG_GPU", True))
                 args.append(self.define("GPU_API", "hip"))
                 args.append(self.define_from_variant("GPU_PREC", "gpu_precision"))
-                args.append(self.define_from_variant("HIP_ARCH", "amdgpu_target"))
-            else:
-                args.append(self.define("PKG_GPU", False))
-        else:
+                if spec.satisfies("@:20260330"):
+                    args.append(self.define_from_variant("HIP_ARCH", "amdgpu_target"))
+                else:
+                    # HIP_ARCH deprecated, use GPU_ARCH instead
+                    args.append(self.define_from_variant("GPU_ARCH", "amdgpu_target"))
+                # HIP auto-detection can fail on machines without an attached GPU.
+                args.append(self.define_from_variant("GPU_TARGETS", "amdgpu_target"))
+                args.append(self.define("HIP_USE_DEVICE_SORT", False))
+
+        if spec.satisfies("+kokkos"):
             args.append(self.define("EXTERNAL_KOKKOS", True))
             if spec.satisfies("@20240207: +kokkos+kspace"):
                 args.append(self.define_from_variant("FFT_KOKKOS", "fft_kokkos"))
@@ -644,7 +690,7 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
         if spec.satisfies("%aocc"):
             if spec.satisfies("+intel"):
                 cxx_flags = (
-                    "-O3 -fno-math-errno -fno-unroll-loops "
+                    "-O3 -m64 -ffast-math -fno-math-errno -fno-unroll-loops "
                     "-fveclib=AMDLIBM -muse-unaligned-vector-move"
                 )
                 if spec.satisfies("%aocc@4.1:4.2"):
@@ -653,9 +699,15 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
                         " -mllvm -enable-masked-gather-sequence=false"
                     )
                 elif spec.satisfies("%aocc@5.0:"):
-                    cxx_flags += " -mllvm -enable-aggressive-gather"
+                    if spec.satisfies("%aocc@5.1:"):
+                        cxx_flags += " -mllvm -enable-vector-gathers"
+                    else:
+                        cxx_flags += " -mllvm -enable-aggressive-gather"
                     if spec.target >= "zen5":
-                        cxx_flags += " -fenable-restrict-based-lv"
+                        cxx_flags += (
+                            " -fenable-restrict-based-lv"
+                            " -mllvm -vectorizer-maximize-bandwidth=true"
+                        )
 
                 # add -fopenmp-simd if OpenMP not already turned on
                 if spec.satisfies("~openmp"):
@@ -672,16 +724,13 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
                     "-DOpenMP_CXX_LIB_NAMES=" + self.spec["llvm-openmp"].libs.names[0],
                     "-DOpenMP_C_LIB_NAMES=" + self.spec["llvm-openmp"].libs.names[0],
                     "-DOpenMP_CXX_LIBRARIES=" + self.spec["llvm-openmp"].libs[0],
-                    "-DOpenMP_CXX_INCLUDE_DIR="
-                    + self.spec["llvm-openmp"].headers.directories[0],
+                    "-DOpenMP_CXX_INCLUDE_DIR=" + self.spec["llvm-openmp"].headers.directories[0],
                     "-DOpenMP_omp_LIBRARY=" + self.spec["llvm-openmp"].libs[0],
                 ]
             )
 
         # Overwrite generic cpu tune option
-        args.append(
-            self.define("CMAKE_TUNE_FLAGS", microarchitecture_flags(self.spec, "c"))
-        )
+        args.append(self.define("CMAKE_TUNE_FLAGS", microarchitecture_flags(self.spec, "c")))
 
         args.append(self.define_from_variant("LAMMPS_SIZES", "lammps_sizes"))
 
@@ -698,22 +747,15 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
         if spec.satisfies("+kspace"):
             args.append(self.define_from_variant("FFT", "fft"))
             args.append(self.define_from_variant("FFT_USE_HEFFTE", "heffte"))
-            if spec.satisfies("fft=fftw3 ^armpl-gcc") or spec.satisfies(
-                "fft=fftw3 ^acfl"
-            ):
+            if spec.satisfies("fft=fftw3 ^armpl-gcc") or spec.satisfies("fft=fftw3 ^acfl"):
                 args.append(self.define("FFTW3_LIBRARY", self.spec["fftw-api"].libs[0]))
                 args.append(
-                    self.define(
-                        "FFTW3_INCLUDE_DIR",
-                        self.spec["fftw-api"].headers.directories[0],
-                    )
+                    self.define("FFTW3_INCLUDE_DIR", self.spec["fftw-api"].headers.directories[0])
                 )
             # Using the -DFFT_SINGLE setting trades off a little accuracy
             # for reduced memory use and parallel communication costs
             # for transposing 3d FFT data.
-            args.append(
-                self.define("FFT_SINGLE", spec.satisfies("fftw_precision=single"))
-            )
+            args.append(self.define("FFT_SINGLE", spec.satisfies("fftw_precision=single")))
 
         if spec.satisfies("+user-adios") or spec.satisfies("+adios"):
             args.append(self.define("ADIOS2_DIR", self.spec["adios2"].prefix))
@@ -725,9 +767,7 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
                 args.append(self.define("PLUMED_MODE", "static"))
         if spec.satisfies("+user-smd") or spec.satisfies("+machdyn"):
             args.append(self.define("DOWNLOAD_EIGEN3", False))
-            args.append(
-                self.define("EIGEN3_INCLUDE_DIR", self.spec["eigen"].prefix.include)
-            )
+            args.append(self.define("EIGEN3_INCLUDE_DIR", self.spec["eigen"].prefix.include))
         if spec.satisfies("+user-hdnnp") or spec.satisfies("+ml-hdnnp"):
             args.append(self.define("DOWNLOAD_N2P2", False))
             args.append(self.define("N2P2_DIR", self.spec["n2p2"].prefix))
