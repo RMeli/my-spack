@@ -27,6 +27,8 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
 
     license("GPL-2.0-only")
 
+    generator("ninja")
+
     # rules for new versions and deprecation
     # * new stable versions should be added to stable_versions set
     # * a stable version that has updates and any of its outdated update releases should be
@@ -385,6 +387,7 @@ class Lammps(CMakePackage, CudaPackage, ROCmPackage, PythonExtension):
 
     depends_on("cmake@3.16:", when="@20231121:", type="build")
     depends_on("cmake@3.20:", when="@20250910:", type="build")
+    depends_on("pkgconfig", type="build")
     depends_on("mpi", when="+mpi")
     depends_on("mpi", when="+mpiio")
     depends_on("fftw-api@3", when="+kspace fft=fftw3")

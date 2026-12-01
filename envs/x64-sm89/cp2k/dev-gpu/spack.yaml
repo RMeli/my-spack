@@ -1,11 +1,11 @@
 spack:
   specs:
-  - cp2k@master
+  - cp2k
   packages:
     all:
       prefer:
       - +cuda
-      - cuda_arch=89
+#      - cuda_arch=89
       - +mpi
       - build_type=Release
       - ~openmp
@@ -13,12 +13,11 @@ spack:
       - +rocm
     cuda:
       require:
-      - cuda@12.4
+      - cuda@13.4
     mpi:
       require: mpich
     mpich:
       require:
-      - '@4:'
       - netmod=tcp
       - device=ch3
     blas:
@@ -41,12 +40,12 @@ spack:
       - ~cuda
     dbcsr:
       require:
-      - '@2.8.0'
+      - '@2.10.0'
       - +mpi_f08
       - cuda_arch=80
     pika:
       require:
-      - '@0.32'
+      - '@0.34'
     dla-future:
       require:
       - +scalapack
@@ -55,16 +54,6 @@ spack:
     cp2k:
       require:
       - cuda_arch=80
-      - build_system=cmake
-      - +libint
-      - +libxc
-      - +mpi_f08
-      - +plumed
-      - +spglib
-      - +dlaf
-      - ~hdf5
-      - ~smeagol
-  view: false
   concretizer:
     unify: true
     #  repos:
@@ -73,7 +62,7 @@ spack:
     #    - ~/git/work/DLA-Future-Fortran/spack/
   develop:
     cp2k:
-      spec: cp2k@master +libint +libxc +mpi_f08 +spglib +dlaf ~hdf5 ~smeagol build_system=cmake
+      spec: cp2k@master +libint +libxc +mpi_f08 +spglib +plumed +dlaf +hdf5 build_system=cmake
       path: ~/git/work/cp2k
     # dla-future:
     #   spec: dla-future@master +scalapack ~hdf5

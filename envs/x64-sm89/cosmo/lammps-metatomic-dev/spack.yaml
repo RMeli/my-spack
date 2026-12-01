@@ -1,6 +1,6 @@
 spack:
   specs:
-    - lammps@git.metatomic=develop fft_kokkos=cufft +kokkos +python +metatomic +cuda cuda_arch=89
+    - lammps
   packages:
     all:
       prefer:
@@ -30,7 +30,7 @@ spack:
         - +wrapper
     libmetatomic:
       require:
-        - "@git.metatomic-core=develop"
+        - "@git.c776550482436823983772a534e348631644267e=develop"
     cuda:
       require:
         - "@13.4"

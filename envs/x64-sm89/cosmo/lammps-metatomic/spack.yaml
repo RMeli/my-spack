@@ -1,11 +1,11 @@
 spack:
   specs:
-    - libmetatensor@0.1.17
-    - libmetatensor-torch@0.8.1
-    - libmetatomic-torch@0.1.5
+    - libmetatensor
+    - libmetatensor-torch
+    - libmetatomic-torch
     - py-torch
     - kokkos +wrapper
-    - lammps@git.ab8157aa61185e7a51bcf4eb26f062cff748af1d=develop fft_kokkos=cufft +kokkos +metatomic +plumed +extra-command +extra-compute +extra-dump +extra-fix +extra-molecule +extra-pair
+    - lammps@git.43c5433837335bbf81b6f752a45457e1e7159e33=develop fft_kokkos=cufft +kokkos +metatomic +plumed +extra-command +extra-compute +extra-dump +extra-fix +extra-molecule +extra-pair
     - plumed@2.10 +metatomic
     - mpich
   packages:
@@ -32,6 +32,9 @@ spack:
     mpi:
       require:
         - mpich
+    cuda:
+      require:
+        - "@13.4"
   view:
     root: ./spack-view
   concretizer:
